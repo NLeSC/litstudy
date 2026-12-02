@@ -107,3 +107,29 @@ def load_ris_file(path: str) -> DocumentSet:
         docs.append(RISDocument(attr, keywords, authors))
 
     return DocumentSet(docs)
+
+
+def export_ris_file(path: str, docs: DocumentSet) -> None:
+    """Export a ``DocumentSet`` to a RIS file at ``path``."""
+    with open(path, "w", encoding="utf-8") as f:
+        for doc in docs:
+            f.write("TY  - JOUR\n")
+            if doc.title:
+                f.write(f"TI  - {doc.title}\n")
+            if doc.authors:
+                for author in doc.authors:
+                    f.write(f"AU  - {author.name}\n")
+            if doc.publication_year is not None:
+                f.write(f"PY  - {doc.publication_year}\n")
+            if doc.abstract:
+                f.write(f"AB  - {doc.abstract}\n")
+            if doc.keywords:
+                for kw in doc.keywords:
+                    f.write(f"KW  - {kw}\n")
+            if doc.publisher:
+                f.write(f"PB  - {doc.publisher}\n")
+            if doc.language:
+                f.write(f"LA  - {doc.language}\n")
+            if doc.id and doc.id.doi:
+                f.write(f"DO  - {doc.id.doi}\n")
+            f.write("ER  - \n\n")
