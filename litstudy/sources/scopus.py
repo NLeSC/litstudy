@@ -45,7 +45,11 @@ class ScopusDocument(Document):
     @staticmethod
     def from_identifier(id, id_type, view="FULL"):
         from pybliometrics.scopus import AbstractRetrieval
-        from pybliometrics.scopus.exception import Scopus404Error
+
+        try:
+            from pybliometrics.exception import Scopus404Error
+        except ImportError:
+            from pybliometrics.scopus.exception import Scopus404Error
 
         with shelve.open(SCOPUS_CACHE) as cache:
             key = id + "_found"
